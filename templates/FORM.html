@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-RESUME-BUILDER</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css')}}">
+</head>
+<body >
+    
+    <div class="main-cont">
+    <div>
+        <h1 id="tt">FILL THE FOLLOWING DETAILS </h1>
+        <form action="/generate_resume" method="POST">
+            <h2>PERSONAL DETAILS</h2>
+            <div class="grid">
+
+                <div>
+                    <label for="summary">Professional Summary</label><br>
+                    <textarea id="summary" name="summary" placeholder="WRITE YOUR CAREER OBJECTIVES"></textarea><br><br>
+
+                </div>
+                
+                <div>
+                    <label for="name">Name</label><br>
+                    <input type="text" id="name" name="name" placeholder="ENTER YOUR FULL NAME"><br><br>
+                </div>
+                <div>
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" placeholder="ENTER YOUR EMAIL"><br><br>
+                </div>
+                <div>
+                    <label for="address">Current Address</label><br>
+                    <textarea id="address" rows="4" name="address" placeholder="ENTER YOUR CURRENT ADDRESS"></textarea><br><br>
+                </div>
+
+                <div>
+                    <label for="num">Phone Number</label><br>
+                    <input type="tel" id="num" name="num" placeholder="ENTER YOUR PHONE NUMBER"><br><br>
+                </div>
+                <div>
+                    <label for="linkedin">LinkedIn</label><br>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="ENTER YOUR LINKEDIN ID LINK"><br><br>
+
+                </div>
+                
+            </div>
+            <hr>
+            <h2>EDUCATION</h2>
+            <div class="grid">
+    
+                <div>
+                    <label for="college">College Name </label><br>
+                    <input type="text" id="college" name="college" placeholder="ENTER YOUR COLLEGE NAME"><br><br>
+
+                </div>
+                <div>
+                    <label for="year">Year </label><br>
+                    <input type="text" id="year" name="year" placeholder="ENTER YOUR COLLEGE YEAR"><br><br>
+
+                </div>
+                <div>
+                    <label for="degree">Degree</label><br>
+                    <input type="text" id="degree" name="degree" placeholder="ENTER YOUR DEGREE"><br><br>
+                </div>
+                <div>
+                    <label for="special">Specialization</label><br>
+                    <input type="text" id="special" name="special" placeholder="ENTER YOUR SPECIALISED COURSE"><br><br>
+
+                </div>
+                <div>
+                    <label for="cgpa">CGPA</label><br>
+                    <input type="number" id="cgpa" name="cgpa" placeholder="ENTER CGPA OBTAINED"><br><br>
+                </div>
+                </div>
+                
+            <input type="hidden" id="education_data" name="education">
+            <button class="butt" type="button" onclick="addeducation()">+Add Education</button>
+            
+            <hr> 
+            <h2>SKILLS</h2>
+            <input type="text" id="skill" placeholder="ENTER YOUR SKILL"><br><br>
+            <input type="hidden" id="skills_data" name="skill">
+            <button class="butt" type="button" onclick="addskill()">+Add Skill</button>
+            
+            <hr>
+            <h2>PROJECTS</h2>
+            <label for="projectname">Project Name</label><br>
+            <input id="projectname" name="projectname" placeholder="NAME OF YOUR PROJECT"><br><br>
+            <label for="projectdesc">Project Description</label><br>
+            <textarea id="projectdesc" name="projectdesc" placeholder="DESCRIBE YOUR PROJECT"></textarea><br><br>
+            <label for="projecttech">Technologies Used</label><br>
+            <textarea id="projecttech" name="projecttech" placeholder="TECHNOLOGIES USED"></textarea><br><br>
+            <input type="hidden" id="projects_data" name="project">
+            <button class="butt" type="button" onclick="addproject()">+Add Project</button>
+
+            <hr>
+            <h2>CERTIFICATIONS</h2>
+
+            <label for="Certificatename">Certificate Name</label><br>
+            <input type="text" id="Certificatename" name="Certificatename" placeholder="ENTER YOUR CERTIFICATE NAME"><br><br>
+            <label for="Certificatedesc">Certificate Description</label><br>
+            <input type="text" id="Certificatedesc" name="Certificatedesc" placeholder="ENTER YOUR CERTIFICATE DESCRIPTION"><br><br>
+            <input type="hidden" id="certificates_data" name="certificate">
+            <button class="butt" type="button" onclick="addcertificate()">+Add Certificate</button>
+            
+            <hr>
+            <h2>INTERESTS</h2>
+            <textarea id="interests"  name="interests" placeholder="ENTER YOUR HOBBIES"></textarea><br><br>
+            <hr>
+            <div class="cont-butt">
+            <button type="button" onclick="preview()">PREVIEW</button><br><br>
+            <button type="submit">GENERATE RESUME</button>
+            </div>
+        </form>
+    </div>
+    <div id="resumepreview">
+        <h1 id="tt">RESUME PREVIEW</h1>
+        <h2>PERSONAL DETAILS</h2>
+        <p>Professional Summary :<span id="preview_summary"></span></p>
+        <p>Your name :<span id="preview_name"></span> </p>
+        <p>Email :<span id="preview_email"></span> </p>
+        <p>Address : <span id="preview_address"></span> </p>
+        <p>Phone number :<span id="preview_num"></span></p>
+        <p>Linkedin :<span id="preview_linkedin"></span> </p><br>
+        <h2>EDUCATION</h2>
+        <ul id="preview_education"></ul><br>
+        
+        <h2>SKILLS</h2> 
+        <ul id="preview_skill"></ul><br>
+        <h2>PROJECTS</h2>
+        <div id="preview_project"></div><br>
+        <h2>CERTIFICATIONS</h2>
+        <div id="preview_Certificate"></div><br>
+        <h2>INTERESTS</h2>
+        <p id="preview_interest"></p><br>
+    </div>
+    </div>
+    <script src="{{ url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>

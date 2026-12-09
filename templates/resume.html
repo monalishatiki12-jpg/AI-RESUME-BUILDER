@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="resume-page">
+
+<div class="resume">
+
+    <div class="resume-head">
+        <h1>MY RESUME</h1>
+        <div class="line"></div>
+    </div>
+
+    <section>
+        <h2>Professional Summary</h2>
+        <p>{{ summary }}</p>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <p class="resume-text">{{ education }}</p>
+    </section>
+
+    <section>
+        <h2>Skills</h2>
+        <p>{{ skill }}</p>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        <p>{{ project | safe }}</p>
+    </section>
+
+    <section>
+        <h2>Certificates</h2>
+        <p>{{ certificates | safe }}</p>
+    </section>
+
+    <section>
+        <h2>Interests</h2>
+        <p>{{ interests }}</p>
+    </section>
+
+</div>
+
+<div class="res-butt">
+
+    <button onclick="window.location.href='/download_pdf'">
+        DOWNLOAD PDF
+    </button>
+
+    <button onclick="window.location.href='/FORM'">
+        EDIT RESUME
+    </button>
+
+</div>
+
+</body>
+</html>

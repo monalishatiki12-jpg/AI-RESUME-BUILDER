@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <div class="sign">
+    
+        <h1>WELCOME!!</h1>
+        <p>Create your account and start building your resume</p>
+        <form action="/signin" method="POST">
+            <label for="name">Name</label><br>
+            <input class="input" type="text" id="name" name="name" placeholder="ENTER YOUR FULL NAME"><br><br>
+            <label for="email">Email</label><br>
+            <input class="input" type="email"  id="email" name="email" placeholder="ENTER YOUR EMAIL"><br><br>
+            <label for="password">Password</label><br>
+            <input  class="input" type="password" id="password" name="password" placeholder="ENTER YOUR PASSWORD"><br><br>
+            <label for="password">Confirm Password</label><br>
+            <input  class="input" type="password" id="confirm-password" name="confirm-password" placeholder="CONFIRM YOUR PASSWORD"><br><br>
+
+            <button type="submit">SIGN IN</button>
+            
+            
+        </form>
+
+    </div>
+    
+</body>
+</html>
